@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Configuration
+        status="INFO"
+        name="ProductApplication">
+
+    <Appenders>
+
+        <!-- Console Appender -->
+        <Console name="Console"
+                 target="SYSTEM_OUT">
+
+            <PatternLayout
+                    pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level [%t] %c - %msg%n"/>
+
+        </Console>
+
+        <!-- Splunk HEC Appender -->
+        <SplunkHttp
+                name="Splunk"
+                url="https://localhost:8088"
+                token="${env:SPLUNK_HEC_TOKEN}"
+                index="spring-product-index"
+                source="product-service"
+                sourcetype="log4j"
+                messageFormat="text"
+                batch_size_count="1"
+                batch_interval="0"
+                connect_timeout="5000"
+                disableCertificateValidation="true">
+
+            <PatternLayout
+                    pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level [%t] %c - %msg%n"/>
+
+        </SplunkHttp>
+
+    </Appenders>
+
+    <Loggers>
+
+        <Root level="INFO">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="Splunk"/>
+        </Root>
+
+    </Loggers>
+
+</Configuration>
