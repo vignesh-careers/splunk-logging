@@ -17,6 +17,9 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
+      - name: Give Maven wrapper permission
+        run: chmod +x mvnw
+
       - name: Run Unit Tests
         run: ./mvnw test
 
