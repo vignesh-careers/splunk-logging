@@ -26,6 +26,7 @@ jobs:
         run: ./mvnw clean install
 
       - name: Docker image build
+        uses: docker/setup-buildx-action@v3
       - run: docker build -t splunk-logging:v1
 
       - name: Docker login
