@@ -34,3 +34,8 @@ jobs:
         with:
           username: ${{vars.DOCKER_USER_NAME}}
           password: ${{secrets.DOCKER_PASSWORD}}
+
+      - name: Docker image push
+        run: |
+          docker tag splunk-logging:v1 ${{ vars.DOCKER_USER_NAME }}/splunk-logging:v1
+          docker push ${{ vars.DOCKER_USER_NAME }}/splunk-logging:v1
