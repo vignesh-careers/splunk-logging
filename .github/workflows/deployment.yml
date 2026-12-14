@@ -1,0 +1,24 @@
+
+name: Splunk loggine service build
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Run Unit Tests
+        run: ./mvnw test
+
+      - name: Clean and Install
+        run: ./mvnw clean install
